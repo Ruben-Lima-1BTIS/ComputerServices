@@ -1,7 +1,8 @@
 <?php
 
+use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'home')
+    ->middleware(SetLocale::class)
+    ->name('home');

@@ -1,58 +1,67 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Verity computer services
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A one-page Laravel site for computer repairs, upgrades, network setup and data services. It uses Blade, Tailwind CSS 4 through Vite, and has no authentication, contact form or database dependency.
 
-## About Laravel
+## Create and run a fresh project
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Create a current Laravel application. At the installer prompts, choose no starter kit, then add the icon packages used by the views:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+laravel new computer-services
+cd computer-services
+composer require blade-ui-kit/blade-icons codeat3/blade-phosphor-icons
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Copy this project's application files into the new Laravel project, then install and run it:
 
-## Contributing
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Run the app and Vite in separate terminals:
 
-## Code of Conduct
+```bash
+php artisan serve
+npm run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+For a production asset build, run `npm run build`. No database migrations are required. The provided environment example uses file sessions, file cache and a synchronous queue.
 
-## Security Vulnerabilities
+## Site settings and languages
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Change the business name in `config/site.php` (`name`), and replace the example telephone and email there before publishing. The browser language is selected on first visit, with Romanian as the fallback. Visitors can change language from the navigation; their choice is stored in a cookie while the page remains at `/`.
 
-## License
+Romanian and English are required. German is included. To add another language, add its translation directory under `lang/` with a `site.php` file and add its locale-to-translation-key entry to `config/site.php`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Services are listed in `config/site.php`; each item selects its translated text from the matching `lang/*/site.php` file. Phosphor icons are rendered through Blade Icons components.
+
+The static sitemap and robots file use `https://example.com` as a placeholder. Replace that host in `public/sitemap.xml` and `public/robots.txt` with the production domain.
+
+## Debian, Nginx and PHP-FPM
+
+Install Nginx, PHP 8.3 or newer with the Laravel-required extensions, Composer and Node.js. Copy the application to `/var/www/computer-services`, configure `.env` with the production URL, key, business phone and email, and keep `APP_DEBUG=false` and `SESSION_DRIVER=file`. Build and optimize:
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci
+npm run build
+php artisan optimize
+```
+
+No database or migrations are needed. Give the PHP-FPM user write access to `storage/` and `bootstrap/cache/`. Configure an Nginx server block with `root /var/www/computer-services/public;`, `index index.php`, and:
+
+```nginx
+location / {
+    try_files $uri $uri/ /index.php?$query_string;
+}
+
+location ~ \.php$ {
+    include snippets/fastcgi-php.conf;
+    fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+}
+```
+
+Use the PHP-FPM socket installed on the server, enable the site, and configure HTTPS. Update the sitemap and robots files to the production hostname before deployment.
