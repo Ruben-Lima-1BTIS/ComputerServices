@@ -8,7 +8,6 @@
     --color-page: var(--page);
     --color-ink: var(--ink);
     --color-rule: var(--rule);
-    --color-muted: var(--muted);
     --color-label: var(--label);
     --font-heading: 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
     --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -20,17 +19,95 @@
     --page: #FAFAFA;
     --ink: #222222;
     --rule: #D6D6D6;
-    --muted: #999999;
     --label: #767676;
+
+    --radius: 0px;
+    --background: var(--page);
+    --foreground: var(--ink);
+    --card: var(--page);
+    --card-foreground: var(--ink);
+    --popover: var(--page);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--page);
+    --secondary: var(--rule);
+    --secondary-foreground: var(--ink);
+    --muted-background: var(--rule);
+    --muted-foreground: var(--label);
+    --accent: var(--rule);
+    --accent-foreground: var(--ink);
+    --destructive: var(--ink);
+    --destructive-foreground: var(--page);
+    --border: var(--rule);
+    --input: var(--rule);
+    --ring: var(--label);
+    --chart-1: var(--ink);
+    --chart-2: var(--label);
+    --chart-3: var(--label);
+    --chart-4: var(--rule);
+    --chart-5: var(--page);
+    --sidebar: var(--page);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--ink);
+    --sidebar-primary-foreground: var(--page);
+    --sidebar-accent: var(--rule);
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--rule);
+    --sidebar-ring: var(--label);
 }
 
 html[data-theme='dark'] {
     color-scheme: dark;
     --page: #222222;
     --ink: #FAFAFA;
-    --rule: #555555;
-    --muted: #999999;
-    --label: #B7B7B7;
+    --rule: #D6D6D6;
+    --label: #999999;
+    --accent: var(--ink);
+    --accent-foreground: var(--page);
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+    --radius-xs: 0px;
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-2xl: 0px;
+    --radius-3xl: 0px;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted-background);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
 }
 
 html {
@@ -68,66 +145,18 @@ body {
     transform: translateY(0);
 }
 
-.site-navigation {
-    order: 3;
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    gap: 1.25rem;
-    border-top: 1px solid var(--rule);
-    padding-top: 1rem;
-}
-
-.site-navigation.is-open {
-    display: flex;
-}
-
-.nav-link,
-.contact-link {
-    width: fit-content;
-    color: var(--ink);
-    text-underline-offset: 0.25rem;
-}
-
 .nav-link {
     display: flex;
     min-height: 2.75rem;
     min-width: 2.75rem;
     align-items: center;
+    width: fit-content;
+    color: var(--ink);
+    text-underline-offset: 0.25rem;
 }
 
-.nav-link:hover,
-.contact-link:hover {
+.nav-link:hover {
     text-decoration: underline;
-}
-
-.language-select {
-    max-width: 7.5rem;
-    min-height: 2.75rem;
-    appearance: none;
-    border: 1px solid var(--rule);
-    background: var(--page);
-    color: var(--ink);
-    padding: 0.55rem 0.65rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-}
-
-.icon-button {
-    display: inline-flex;
-    min-height: 2.75rem;
-    min-width: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--rule);
-    background: var(--page);
-    color: var(--ink);
-}
-
-.icon-button:hover,
-.menu-toggle:hover {
-    background: var(--ink);
-    color: var(--page);
 }
 
 .theme-icon-dark,
@@ -137,17 +166,6 @@ html[data-theme='dark'] .theme-icon-light {
 
 html[data-theme='dark'] .theme-icon-dark {
     display: block;
-}
-
-.menu-toggle {
-    min-height: 2.75rem;
-    min-width: 2.75rem;
-    border: 1px solid var(--rule);
-    background: var(--page);
-    color: var(--ink);
-    padding: 0 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
 }
 
 .section-label {
@@ -192,11 +210,7 @@ html[data-theme='dark'] .theme-icon-dark {
     display: block;
     width: 100%;
     overflow: hidden;
-}
-
-.hero-image-frame,
-.about-image-frame {
-    aspect-ratio: 3 / 2;
+    border-block: 1px solid var(--rule);
 }
 
 .contact-image-figure {
@@ -204,7 +218,7 @@ html[data-theme='dark'] .theme-icon-dark {
 }
 
 .contact-image-frame {
-    height: clamp(8rem, 16vw, 12rem);
+    max-height: clamp(8rem, 16vw, 12rem);
 }
 
 .editorial-image {
@@ -231,7 +245,7 @@ html[data-theme='dark'] .theme-icon-dark {
 
 .image-caption {
     margin-top: 0.75rem;
-    color: var(--muted);
+    color: var(--label);
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     line-height: 1.5;
@@ -240,47 +254,12 @@ html[data-theme='dark'] .theme-icon-dark {
 }
 
 .contact-image-caption {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 0.75rem 1.5rem;
+    padding-block: 0.75rem;
 }
 
 html[data-theme='dark'] .editorial-image {
     mix-blend-mode: screen;
-    opacity: 0.98;
-}
-
-.button-primary {
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--page);
-    padding: 0.9rem 1.15rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
-.button-primary:hover {
-    background: var(--page);
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.25rem;
-}
-
-@media (min-width: 48rem) {
-    .site-navigation {
-        order: initial;
-        display: flex;
-        width: auto;
-        flex-direction: row;
-        align-items: center;
-        gap: 1.75rem;
-        border-top: 0;
-        padding-top: 0;
-    }
-
-    .menu-toggle {
-        display: none;
-    }
+    opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -288,3 +267,15 @@ html[data-theme='dark'] .editorial-image {
         scroll-behavior: auto;
     }
 }
+
+/* laralcn-ui:start, managed block, edit theme tokens here, do not remove the markers */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--border);
+    }
+}
+/* laralcn-ui:end */

@@ -35,48 +35,88 @@
 <body class="min-h-screen bg-page font-body text-ink antialiased">
     <a class="skip-link" href="#main-content">{{ __('site.accessibility.skip_to_content') }}</a>
 
-    <header class="border-b border-rule">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-5 sm:px-8 lg:px-12">
-            <a class="font-heading text-xl font-bold tracking-tight" href="{{ route('home') }}" aria-label="{{ config('site.name') }}">
+    <header>
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 sm:px-8 lg:px-12">
+            <a class="inline-flex min-h-11 shrink-0 items-center font-heading text-xl font-bold tracking-tight" href="{{ route('home') }}" aria-label="{{ config('site.name') }}">
                 {{ config('site.name') }}
             </a>
 
-            <nav id="site-navigation" class="site-navigation" aria-label="{{ __('site.nav.primary') }}">
+            <nav id="site-navigation" class="site-navigation hidden items-center gap-6 md:flex" aria-label="{{ __('site.nav.primary') }}">
                 <a class="nav-link" href="#services">{{ __('site.nav.services') }}</a>
                 <a class="nav-link" href="#about">{{ __('site.nav.about') }}</a>
                 <a class="nav-link" href="#contact">{{ __('site.nav.contact') }}</a>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <form action="{{ route('home') }}" method="GET">
-                    <label class="sr-only" for="language">{{ __('site.nav.language') }}</label>
-                    <select class="language-select" id="language" name="lang" data-language-switcher>
-                        @foreach (config('site.languages') as $locale => $translationKey)
-                            <option value="{{ $locale }}" @selected(app()->getLocale() === $locale)>
-                                {{ __($translationKey) }}
-                            </option>
-                        @endforeach
-                    </select>
-                </form>
+            <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+                <x-ui.dropdown-menu align="end" class="rounded-none shadow-none">
+                    <x-slot:trigger>
+                        <x-ui.button variant="outline" size="lg" class="min-h-11 min-w-11 rounded-none px-3 shadow-none dark:bg-background dark:hover:bg-accent" aria-label="{{ __('site.nav.language') }}">
+                            {{ strtoupper(app()->getLocale()) }}
+                            <x-lucide-chevron-down class="h-4 w-4" aria-hidden="true" />
+                        </x-ui.button>
+                    </x-slot:trigger>
 
-                <button class="icon-button" type="button" data-theme-toggle aria-label="{{ __('site.nav.toggle_theme') }}" aria-pressed="false">
-                    <x-phosphor-sun class="theme-icon-light h-4 w-4" aria-hidden="true" />
-                    <x-phosphor-moon class="theme-icon-dark h-4 w-4" aria-hidden="true" />
-                </button>
+                    @foreach (config('site.languages') as $locale => $translationKey)
+                        <a
+                            class="flex min-h-11 items-center px-3 py-2 text-sm text-foreground hover:bg-accent"
+                            href="{{ route('home', ['lang' => $locale]) }}"
+                            role="menuitem"
+                            @if (app()->getLocale() === $locale) aria-current="page" @endif
+                        >
+                            {{ __($translationKey) }}
+                        </a>
+                    @endforeach
+                </x-ui.dropdown-menu>
 
-                <button class="menu-toggle md:hidden" type="button" data-menu-toggle aria-controls="site-navigation" aria-expanded="false">
-                    {{ __('site.nav.menu') }}
-                </button>
+                <x-ui.toggle
+                    variant="outline"
+                    size="lg"
+                    class="min-h-11 min-w-11 rounded-none px-2 shadow-none dark:bg-background dark:hover:bg-accent"
+                    :label="__('site.nav.toggle_theme')"
+                    data-theme-toggle
+                >
+                    <x-lucide-sun class="theme-icon-light h-4 w-4" aria-hidden="true" />
+                    <x-lucide-moon class="theme-icon-dark h-4 w-4" aria-hidden="true" />
+                </x-ui.toggle>
+
+                <x-ui.sheet
+                    side="end"
+                    :title="__('site.nav.primary')"
+                    :description="__('site.nav.menu')"
+                    :close-label="__('site.accessibility.close')"
+                >
+                    <x-slot:trigger>
+                        <x-ui.button
+                            variant="outline"
+                            size="lg"
+                            class="min-h-11 min-w-11 rounded-none px-0 shadow-none dark:bg-background dark:hover:bg-accent sm:px-3 md:hidden"
+                            aria-label="{{ __('site.nav.menu') }}"
+                        >
+                            <span class="hidden sm:inline">{{ __('site.nav.menu') }}</span>
+                            <x-lucide-menu class="h-4 w-4" aria-hidden="true" />
+                        </x-ui.button>
+                    </x-slot:trigger>
+
+                    <nav class="flex flex-col gap-2 p-6" aria-label="{{ __('site.nav.primary') }}">
+                        <a class="nav-link min-h-11" href="#services">{{ __('site.nav.services') }}</a>
+                        <a class="nav-link min-h-11" href="#about">{{ __('site.nav.about') }}</a>
+                        <a class="nav-link min-h-11" href="#contact">{{ __('site.nav.contact') }}</a>
+                    </nav>
+                </x-ui.sheet>
             </div>
         </div>
     </header>
+
+    <x-ui.separator aria-hidden="true" />
 
     <main id="main-content">
         @yield('content')
     </main>
 
-    <footer class="border-t border-rule">
-        <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+    <x-ui.separator aria-hidden="true" />
+
+    <footer>
+        <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
             <p>{{ __('site.footer.rights', ['year' => now()->year, 'name' => config('site.name')]) }}</p>
             <p>{{ __('site.footer.note') }}</p>
         </div>

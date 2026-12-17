@@ -23,6 +23,7 @@ return [
     ],
     'accessibility' => [
         'skip_to_content' => 'Skip to content',
+        'close' => 'Close',
     ],
     'nav' => [
         'primary' => 'Primary navigation',

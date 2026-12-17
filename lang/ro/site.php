@@ -23,6 +23,7 @@ return [
     ],
     'accessibility' => [
         'skip_to_content' => 'Sari la conținut',
+        'close' => 'Închide',
     ],
     'nav' => [
         'primary' => 'Navigare principală',

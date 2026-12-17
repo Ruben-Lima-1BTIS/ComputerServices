@@ -7,14 +7,14 @@
         <p class="measure mt-7 text-lg leading-8 text-ink sm:text-xl">
             {{ __('site.hero.description') }}
         </p>
-        <a class="button-primary mt-9 inline-flex items-center gap-3" href="#services">
+        <x-ui.button href="#services" size="lg" class="mt-9 min-h-11 rounded-none shadow-none hover:bg-primary-foreground hover:text-primary">
             {{ __('site.hero.cta') }}
-            <x-phosphor-arrow-down class="h-4 w-4" aria-hidden="true" />
-        </a>
+            <x-lucide-arrow-down class="h-4 w-4" aria-hidden="true" />
+        </x-ui.button>
     </div>
 
     <figure class="image-figure hero-figure">
-        <div class="image-frame hero-image-frame">
+        <x-ui.aspect-ratio ratio="3/2" class="image-frame hero-image-frame">
             <img
                 class="editorial-image hero-image"
                 src="{{ asset('images/insidePC.jpg') }}"
@@ -26,7 +26,7 @@
                 fetchpriority="high"
                 decoding="async"
             >
-        </div>
+        </x-ui.aspect-ratio>
         <figcaption class="image-caption">{{ __('site.images.captions.hero') }}</figcaption>
     </figure>
 </section>
